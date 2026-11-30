@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3. Databases – IM952 - Labs</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">IM952 - Labs</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../content/week_5/index.html"> 
+<span class="menu-text">1. Interrogating data locally</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../content/week_7/index.html"> 
+<span class="menu-text">2. Using APIs</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../../content/week_9/index.html" aria-current="page"> 
+<span class="menu-text">3. Databases</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#slides" id="toc-slides" class="nav-link active" data-scroll-target="#slides">Slides</a></li>
+  <li><a href="#databases-and-sql" id="toc-databases-and-sql" class="nav-link" data-scroll-target="#databases-and-sql">Databases and SQL</a>
+  <ul class="collapse">
+  <li><a href="#databases" id="toc-databases" class="nav-link" data-scroll-target="#databases">Databases</a></li>
+  <li><a href="#sql" id="toc-sql" class="nav-link" data-scroll-target="#sql">SQL</a></li>
+  <li><a href="#commands-in-sql" id="toc-commands-in-sql" class="nav-link" data-scroll-target="#commands-in-sql">Commands in SQL</a></li>
+  </ul></li>
+  <li><a href="#connecting-to-our-database" id="toc-connecting-to-our-database" class="nav-link" data-scroll-target="#connecting-to-our-database">Connecting to our database</a>
+  <ul class="collapse">
+  <li><a href="#option-a-connecting-to-a-sql-server" id="toc-option-a-connecting-to-a-sql-server" class="nav-link" data-scroll-target="#option-a-connecting-to-a-sql-server">Option A: Connecting to a SQL server</a></li>
+  <li><a href="#option-b-working-locally-using-sqlite" id="toc-option-b-working-locally-using-sqlite" class="nav-link" data-scroll-target="#option-b-working-locally-using-sqlite">Option B: Working locally Using SQLite</a></li>
+  </ul></li>
+  <li><a href="#querying-our-database-with-sql" id="toc-querying-our-database-with-sql" class="nav-link" data-scroll-target="#querying-our-database-with-sql">Querying our database with SQL</a>
+  <ul class="collapse">
+  <li><a href="#listing-all-the-tables-in-the-database" id="toc-listing-all-the-tables-in-the-database" class="nav-link" data-scroll-target="#listing-all-the-tables-in-the-database">Listing all the tables in the database</a></li>
+  <li><a href="#retrieving-all-the-columns-attributes" id="toc-retrieving-all-the-columns-attributes" class="nav-link" data-scroll-target="#retrieving-all-the-columns-attributes">Retrieving all the columns (attributes)</a></li>
+  <li><a href="#sorting-by-a-field" id="toc-sorting-by-a-field" class="nav-link" data-scroll-target="#sorting-by-a-field">Sorting by a field</a></li>
+  <li><a href="#computing-means" id="toc-computing-means" class="nav-link" data-scroll-target="#computing-means">Computing means</a></li>
+  <li><a href="#computing-the-mean-of-the-top-10-used-keys" id="toc-computing-the-mean-of-the-top-10-used-keys" class="nav-link" data-scroll-target="#computing-the-mean-of-the-top-10-used-keys">Computing the mean of the top 10 used keys</a></li>
+  <li><a href="#computing-mean-by-group" id="toc-computing-mean-by-group" class="nav-link" data-scroll-target="#computing-mean-by-group">Computing mean by group</a></li>
+  </ul></li>
+  <li><a href="#quering-our-database-with-dbplyr" id="toc-quering-our-database-with-dbplyr" class="nav-link" data-scroll-target="#quering-our-database-with-dbplyr">Quering our database with dbplyr</a>
+  <ul class="collapse">
+  <li><a href="#connect-with-the-database" id="toc-connect-with-the-database" class="nav-link" data-scroll-target="#connect-with-the-database">Connect with the database</a></li>
+  <li><a href="#operating-with-the-table-like-a-dataframe" id="toc-operating-with-the-table-like-a-dataframe" class="nav-link" data-scroll-target="#operating-with-the-table-like-a-dataframe">Operating with the table like a dataframe</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">3. Databases</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>In this session we will explore how “outscaling” works. We will be connecting to a remote SQL/SQLite database to make queries to complement our research. Specifically, we will answer a single question: does documentating tags make any difference on its usage? By doing that, we will have a basic understanding on how databases work and how to query them for research purposes.</p>
+<section id="slides" class="level2">
+<h2 class="anchored" data-anchor-id="slides">Slides</h2>
+<p>This session is a continuation of the previous lab and there are no specific for it.</p>
+</section>
+<section id="databases-and-sql" class="level2">
+<h2 class="anchored" data-anchor-id="databases-and-sql">Databases and SQL</h2>
+<section id="databases" class="level3">
+<h3 class="anchored" data-anchor-id="databases">Databases</h3>
+<p>A database is a collection of organized data that is stored in a way that allows for efficient retrieval and manipulation.&nbsp;A popular type of databases are “Relational Databases” (e.g., MySQL, PostgreSQL), where data is stored in one or more <strong>tables</strong> (like a spreadsheet or dataframe). Each table has <strong>rows</strong> and <strong>columns</strong>, where each row represents a single record (like a customer’s information) and each column represents a field or an attribute describing the record (like name, address, phone number).</p>
+<p>The key characteristic of relational databases is that each record is related to other records, forming relationships between them. For example, a customer table might have a relationship with an order table, because each customer can make multiple orders.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Example: bookstore
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Imagine a simple database for a bookstore. We would have the following tables and columns:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Table</th>
+<th>Columns</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>books</td>
+<td>book_id, book title, author, price…</td>
+<td>Describe books in the bookstore</td>
+</tr>
+<tr class="even">
+<td>customers</td>
+<td>customer_id, name, address, phone number…</td>
+<td>Provide contact information about each customer</td>
+</tr>
+<tr class="odd">
+<td>orders</td>
+<td>customer_id, order_date, book_id, payment</td>
+<td>Describe the orders/transactions made, linking them to clients and books. One client can have multiple orders. One order can have one client, but multiple books.</td>
+</tr>
+</tbody>
+</table>
+<p>In this example, the customers table is related to the orders table, because each customer can make multiple orders. The orders table is also related to the books table, because each order contains multiple books.</p>
+</div>
+</div>
+<p>Relational databases are like a big, organized filing system where you can easily store, retrieve, and connect related data. Unlike traditional datasets, data is not stored in a file, but within tables in a specialised <strong>database server</strong> (e.g.&nbsp;SQL Server). This allows multiple queries being run simulatenously by different users. This is very frequent in online/web applications: in the example above, if we had an online bookshop we might have multiple customers making orders at the same time.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>SQLite
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>SQLite is a bit of a special case. It’s a self-contained, serverless, and lightweight relational database that’s designed to be embedded into applications. This means it’s not a traditional client-server database but a standalone file that can be opened by specialised software. It’s halfway between a dataset and database. The main difference, though is that only one user can operate it at the same time.</p>
+</div>
+</div>
+</section>
+<section id="sql" class="level3">
+<h3 class="anchored" data-anchor-id="sql">SQL</h3>
+<p>SQL (read as “sequel”) stands for <strong>Structured Query Language</strong>, and it is a language used in many relational databases (including MySQL, SQLite, PostgreSQL). It provides instructions to communicate with databases, specifically to:</p>
+<ol type="1">
+<li><p>Create and manage databases</p></li>
+<li><p>Store and retrieve data</p></li>
+<li><p>Perform calculations and data analysis</p></li>
+</ol>
+</section>
+<section id="commands-in-sql" class="level3">
+<h3 class="anchored" data-anchor-id="commands-in-sql">Commands in SQL</h3>
+<section id="data-definition-language-ddl" class="level4">
+<h4 class="anchored" data-anchor-id="data-definition-language-ddl">Data Definition Language (DDL)</h4>
+<p>These commands are used to set or modify table’s structure and are out of the scope of this session.</p>
+<ul>
+<li><p><code>CREATE</code>: It creates a new table, a view of a table.</p></li>
+<li><p><code>ALTER</code>: It modifies the existing table.</p></li>
+<li><p><code>DROP</code>: It deletes the entire table or other objects in the database.</p></li>
+</ul>
+</section>
+<section id="data-manipulation-language-dml" class="level4">
+<h4 class="anchored" data-anchor-id="data-manipulation-language-dml">Data Manipulation Language (DML)</h4>
+<ul>
+<li><p><code>SELECT</code>: It extracts certain records from one or more tables.</p></li>
+<li><p><code>INSERT</code>: It creates a record in the existing table.</p></li>
+<li><p><code>UPDATE</code>: It modifies the existing record of the table.</p></li>
+<li><p><code>DELETE</code>: It deletes the records in the table and even delete the complete table.</p></li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>More info
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If you want to know more, these resources can be useful:</p>
+<ul>
+<li><p>Comprehensive, free SQL tutorial: <a href="https://www.geeksforgeeks.org/sql/sql-tutorial/" class="uri">https://www.geeksforgeeks.org/sql/sql-tutorial/</a></p></li>
+<li><p>Datacamp course (free for CIM students): <a href="https://www.datacamp.com/courses/introduction-to-sql?utm_medium=organic_social&amp;utm_campaign=sharewidget&amp;utm_content=coursedetailpage">https://www.datacamp.com/courses/introduction-to-sql</a></p></li>
+</ul>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="connecting-to-our-database" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="connecting-to-our-database">Connecting to our database</h2>
+<section id="option-a-connecting-to-a-sql-server" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="option-a-connecting-to-a-sql-server">Option A: Connecting to a SQL server</h3>
+<p>For this session, we will be connecting to a remote SQL server hosted on Azure. The database we will be using is a copy of the ones from Taginfo (<a href="https://taginfo.openstreetmap.org/download" class="uri">https://taginfo.openstreetmap.org/download</a>), which are several GB in size and are difficult to operate within a machine.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>To connect to the server we will be using our Command Line Interface (CLI).</p>
+<ul>
+<li><p>On Windows: open the “Command Prompt” app. On start menu, type <code>cmd</code> and select “Command Prompt”</p></li>
+<li><p>On Mac/Linux: open the “terminal” app</p></li>
+</ul>
+</div>
+</div>
+<section id="prerequisite" class="level4 page-columns page-full">
+<h4 class="anchored" data-anchor-id="prerequisite">Prerequisite</h4>
+<p>We will need to install the tool <code>sqlcmd</code> which is not installed by default:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset page-columns page-full">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Windows</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Mac</a></li></ul>
+<div class="tab-content page-columns page-full">
+<div id="tabset-1-1" class="tab-pane active page-columns page-full" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p>Option A: Direct Download</p>
+<ul>
+<li><p>Download the corresponding <code>-windows-amd64.zip</code> or <code>-windows-arm.zip</code> asset from the <a href="https://github.com/microsoft/go-sqlcmd/releases/latest">latest</a> release of <strong><code>sqlcmd</code></strong> (Go) from the GitHub code repository.</p></li>
+<li><p>Extract the <code>sqlcmd.exe</code> file from the downloaded zip folder.</p></li>
+</ul>
+<p>Option B: Chocolatey</p>
+<p>If you have installed chocolatey<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, type the following command in the Command Line:</p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Chocolatey is a package manager for windows that allows installing and upgrading software and dependencies from the CLI. Refer to <a href="https://community.chocolatey.org/" class="uri">https://community.chocolatey.org/</a> for more info.</p></div></div><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">choco</span> install sqlcmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-1-2" class="tab-pane page-columns page-full" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<ol type="1">
+<li>Install <code>homebrew</code><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></li>
+<li>Run the following command in the terminal:</li>
+</ol>
+<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;Homebrew is a package manager for Mac that allows installing and upgrading many software (And dependencies) via command line interface. Check its website for more info and installation instructions: <a href="https://brew.sh/" class="uri">https://brew.sh/</a></p></div></div><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install sqlcmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="connect-to-sql-server" class="level4">
+<h4 class="anchored" data-anchor-id="connect-to-sql-server">Connect to SQL server</h4>
+<ol type="1">
+<li>On the terminal, run the following command:</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sqlcmd</span> <span class="at">-S</span> im952sql.database.windows.net <span class="at">-d</span> taginfo <span class="at">-U</span> student_shared</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Understanding the command
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>where:</p>
+<ul>
+<li><p><code>-S</code>: This parameter specifies the server to connect to. In this case, it’s&nbsp;<code>im952sql.database.windows.net</code>, which is the name of the Azure SQL Database server.</p></li>
+<li><p><code>-d</code>: This parameter specifies the database to connect to. In this case, it’s&nbsp;<code>taginfo</code>, which is the name of the database on the server.</p></li>
+<li><p><code>-U</code>: This parameter specifies the username to use for the connection. In this case, it’s&nbsp;<code>student_shared</code>, which is the username to use for the connection.</p></li>
+</ul>
+</div>
+</div>
+<ol start="2" type="1">
+<li><p>Introduce the password (see Moodle notes) and you will be logged in to the SQL server. You will see that the terminal has changed and the prompt is displaying this:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span><span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Introduce the desired SQL Syntax (see section below)</p></li>
+</ol>
+</section>
+</section>
+<section id="option-b-working-locally-using-sqlite" class="level3">
+<h3 class="anchored" data-anchor-id="option-b-working-locally-using-sqlite">Option B: Working locally Using SQLite</h3>
+<p>For this option, we will be working locally with our machines using a SQLite database and the -software <a href="https://sqlitebrowser.org/">DB Browser for SQLite</a>. This is done for educational purposes, as it provides a more accessible way to operate with a database and familiarise with SQL, by removing the need to setup and connect to a SQL server.</p>
+<p>To make this possible, this comes with some <strong>affordances:</strong></p>
+<ol type="1">
+<li>We will be using a simplified version of the database</li>
+<li>Only one person can operate with the database at the same time</li>
+<li>SQLite commands are slightly more reduced</li>
+</ol>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Would this be a good approach in a real case scenario?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Using a local database instead of a server may seem like it defeats its purpose of outscaling. However, as we saw in the last session, one possible strategy to deal with big data is to simplify our data (e.g.&nbsp;simplifying our data, sampling…) or to use more efficient file formats before taking other more expensive strategies. This is the rationale followed in this approach, but it’s something that would need to be considered and pondered for each case.</p>
+</div>
+</div>
+</div>
+<ol type="1">
+<li>Download and install <a href="https://sqlitebrowser.org/">DB Browser for SQLite</a>.
+<ol type="1">
+<li>Visit <a href="https://sqlitebrowser.org/dl/" class="uri">https://sqlitebrowser.org/dl/</a></li>
+<li>Download the right file for your operating system and execute it</li>
+<li>Alternatively, install it via command line:</li>
+</ol></li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install db-browser-for-sqlite</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="querying-our-database-with-sql" class="level2">
+<h2 class="anchored" data-anchor-id="querying-our-database-with-sql">Querying our database with SQL</h2>
+<p>This assumes that we are connected to taginfo database by one of the previous methods below. We will be using SQL queries (or using DB Browser’s GUI) to interrogate our database:</p>
+<section id="listing-all-the-tables-in-the-database" class="level3">
+<h3 class="anchored" data-anchor-id="listing-all-the-tables-in-the-database">Listing all the tables in the database</h3>
+<p>As said before, a database contains one or more tables. We may want to know how many tables do we have, what are their names and what columns (attributes) do each have</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">SQL</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">SQLite</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">DB Browser for SQLite</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>SHOW <span class="kw">TABLES</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> </span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    name</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> </span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    sqlite_schema</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> </span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">type</span> <span class="op">=</span><span class="st">'table'</span> <span class="kw">AND</span> </span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    name <span class="kw">NOT</span> <span class="kw">LIKE</span> <span class="st">'sqlite_%'</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
+<p><img src="images/db-explorer-tables.png" class="img-fluid"></p>
+</div>
+</div>
+</div>
+</section>
+<section id="retrieving-all-the-columns-attributes" class="level3">
+<h3 class="anchored" data-anchor-id="retrieving-all-the-columns-attributes">Retrieving all the columns (attributes)</h3>
+<p>In this case, we’ll do it for the table <code>keys_wiki</code>:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">SQL/SQLite</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">DB Browser for SQLite</a></li></ul>
+<div class="tab-content">
+<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> keys_wiki;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
+<p><img src="images/db-explorer-columns.png" class="img-fluid"></p>
+</div>
+</div>
+</div>
+</section>
+<section id="sorting-by-a-field" class="level3">
+<h3 class="anchored" data-anchor-id="sorting-by-a-field">Sorting by a field</h3>
+<p>In this case, by the field <code>count_all</code>:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">SQL/SQLite</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">DB Browser for SQLite</a></li></ul>
+<div class="tab-content">
+<div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> keys_wiki</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> count_all <span class="kw">DESC</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Optionally, we could only show the top 10 results by</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> keys_wiki</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> count_all <span class="kw">DESC</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span> <span class="dv">10</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
+<p><img src="images/db-explorer-sort.png" class="img-fluid"></p>
+</div>
+</div>
+</div>
+</section>
+<section id="computing-means" class="level3">
+<h3 class="anchored" data-anchor-id="computing-means">Computing means</h3>
+<p>In this case, by the field <code>count_all</code>:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href="">SQL/SQLite</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-2" role="tab" aria-controls="tabset-5-2" aria-selected="false" href="">DB Browser for SQLite</a></li></ul>
+<div class="tab-content">
+<div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">AVG</span>(count_all) <span class="kw">AS</span> mean_count_all</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> keys_wiki;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In this case, the <code>SELEC</code>`statement is doing two things: computing the mean of the field <code>count_all</code> (<code>AVG(count_all)</code>) and then naming the column as <code>mean_count_all</code> (this could be set as any other name).</p>
+</div>
+<div id="tabset-5-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-2-tab">
+<p><img src="images/db-explorer-mean.png" class="img-fluid"></p>
+</div>
+</div>
+</div>
+</section>
+<section id="computing-the-mean-of-the-top-10-used-keys" class="level3">
+<h3 class="anchored" data-anchor-id="computing-the-mean-of-the-top-10-used-keys">Computing the mean of the top 10 used keys</h3>
+<p>In this case, by the field <code>count_all</code>:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href="">SQL/SQLite</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href="">DB Browser for SQLite</a></li></ul>
+<div class="tab-content">
+<div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">AVG</span>(count_all) <span class="kw">AS</span> mean_count_all_top10</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> (</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">SELECT</span> count_all</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">FROM</span> keys_wiki</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ORDER</span> <span class="kw">BY</span> count_all <span class="kw">DESC</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">LIMIT</span> <span class="dv">10</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>) <span class="kw">AS</span> top10_counts;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In this case, the <code>SELECT</code> statement is doing two things:</p>
+<ol type="1">
+<li>computing the mean of the field <code>count_all</code> (<code>AVG(count_all)</code>), and;</li>
+<li>naming the column as <code>mean_count_all</code> (this could be set as any other name).</li>
+</ol>
+</div>
+<div id="tabset-6-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-2-tab">
+<p><img src="images/db-explorer-mean-top10.png" class="img-fluid"></p>
+</div>
+</div>
+</div>
+</section>
+<section id="computing-mean-by-group" class="level3">
+<h3 class="anchored" data-anchor-id="computing-mean-by-group">Computing mean by group</h3>
+<p>Now, we want to see if having a documentation page makes any difference in the number of uses. A way to address that could be to compute the mean of those keys which have a wiki page (i.e., <code>has_wiki</code> is not empty) and those which don’t (i.e.&nbsp;<code>has_wiki</code> is empty):</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-7-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-1" role="tab" aria-controls="tabset-7-1" aria-selected="true" href="">SQL/SQLite</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-2" role="tab" aria-controls="tabset-7-2" aria-selected="false" href="">DB Browser for SQLite</a></li></ul>
+<div class="tab-content">
+<div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> </span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">CASE</span> <span class="cf">WHEN</span> wiki_url <span class="kw">IS</span> <span class="kw">NULL</span> <span class="cf">THEN</span> <span class="st">'Empty'</span> <span class="cf">ELSE</span> <span class="st">'Not Empty'</span> <span class="cf">END</span> <span class="kw">AS</span> has_wiki,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">AVG</span>(count_all) <span class="kw">AS</span> mean_count_all</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> keys_wiki</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> has_wiki;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This query uses the&nbsp;<code>CASE</code>&nbsp;statement to check if the value of the&nbsp;<code>wiki_url</code>&nbsp;column is&nbsp;<code>NULL</code>. If it is, it assigns the value&nbsp;<code>'Empty'</code>, otherwise it assigns&nbsp;<code>'Not Empty'</code> and saves it as <code>has_wiki</code>. The query then groups the results by the resulting value and calculates the average of&nbsp;<code>count_all</code>&nbsp;for each group.</p>
+</div>
+<div id="tabset-7-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-2-tab">
+<p><img src="images/db-explorer-mean-top10.png" class="img-fluid"></p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="quering-our-database-with-dbplyr" class="level2">
+<h2 class="anchored" data-anchor-id="quering-our-database-with-dbplyr">Quering our database with dbplyr</h2>
+<p>An alternative to SQL within R is using the package dbplyr, which provides an SQL interface using dplyr syntax that we learnt in the first session.</p>
+<p>This is useful at least in these scenarios:</p>
+<ol type="1">
+<li>IF we are not familiar with SQL but are proficient in dplyr</li>
+<li>If we want to integrate databases in our workflow using R</li>
+<li>If we want to do operations that are not part of the standard SQL, such as median (see below)</li>
+</ol>
+<p>To use dbplyr we need to do the following:</p>
+<section id="connect-with-the-database" class="level3">
+<h3 class="anchored" data-anchor-id="connect-with-the-database">Connect with the database</h3>
+<p>In this case we will be connecting with a local SQLite database:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Uncomment if dbplyr is not installed in your system:</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("dbplyr")</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("RSQLite")</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("DBI")</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DBI)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dbplyr)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Connect to the SQLite file</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>con <span class="ot">&lt;-</span> <span class="fu">dbConnect</span>(RSQLite<span class="sc">::</span><span class="fu">SQLite</span>(), <span class="st">"data/taginfo-db-simple.db"</span>)</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="co"># See what tables exist in our connection</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="fu">dbListTables</span>(con)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "keys_wiki" "stats"    </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reference a table lazily (no data pulled yet)</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>tbl_keys <span class="ot">&lt;-</span> <span class="fu">tbl</span>(con, <span class="st">"keys_wiki"</span>) </span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(tbl_keys)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A query:  ?? x 19
+# Database: sqlite 3.54.1 [/Users/u2071219/Git_repos/IM952_web/content/week_9/data/taginfo-db-simple.db]
+  key   count_all count_nodes count_ways count_relations values_all values_nodes
+  &lt;chr&gt;     &lt;int&gt;       &lt;int&gt;      &lt;int&gt;           &lt;int&gt;      &lt;int&gt;        &lt;int&gt;
+1 insc…         1           1          0               0          1            1
+2 open…         1           1          0               0          1            1
+3 name…         2           1          0               1          1            1
+4 name…         7           0          7               0          1            0
+5 food…         4           4          0               0          1            1
+6 name…         1           0          1               0          1            0
+# ℹ 12 more variables: values_ways &lt;int&gt;, values_relations &lt;int&gt;,
+#   users_all &lt;int&gt;, cells_nodes &lt;int&gt;, cells_ways &lt;int&gt;, in_wiki &lt;int&gt;,
+#   in_wiki_en &lt;int&gt;, projects &lt;int&gt;, characters &lt;chr&gt;, grade &lt;chr&gt;,
+#   random &lt;chr&gt;, wiki_url &lt;chr&gt;</code></pre>
+</div>
+</div>
+<p>Reading on how to make connections via RStudio: <a href="https://rstudio-conf-2020.github.io/big-data/introduction-to-database-connections.html" class="uri">https://rstudio-conf-2020.github.io/big-data/introduction-to-database-connections.html</a></p>
+</section>
+<section id="operating-with-the-table-like-a-dataframe" class="level3">
+<h3 class="anchored" data-anchor-id="operating-with-the-table-like-a-dataframe">Operating with the table like a dataframe</h3>
+<p>Because literally, the database’s table is a “lazy” tibble, we can operate with it as any regular dataframe. In the example below, we will be computing the median of uses for keys with a wiki page and those without one.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> tbl_keys <span class="sc">|&gt;</span> </span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">has_wiki_url =</span> <span class="fu">if_else</span>(</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>        <span class="sc">!</span><span class="fu">is.na</span>(wiki_url) <span class="sc">&amp;</span> wiki_url <span class="sc">!=</span> <span class="st">""</span>, <span class="st">"has wiki page"</span>, </span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"no wiki page"</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>        ),</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">count_all =</span> <span class="fu">as.numeric</span>(count_all)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span> </span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(has_wiki_url) <span class="sc">|&gt;</span> </span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">median_count_all =</span> <span class="fu">median</span>(count_all, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Collect results into a local dataframe (tibble).</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">collect</span>()</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>result</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  has_wiki_url  median_count_all
+  &lt;chr&gt;                    &lt;dbl&gt;
+1 has wiki page             2913
+2 no wiki page                 3</code></pre>
+</div>
+</div>
+<p>We can see there’s a huge difference between keys that have a wiki page and those that don’t</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Computing the median in SQL
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Because the number of uses per keys has very different values, it would be more accurate to compute the median instead. Sadly, the standard SQL defines <code>AVG</code>, <code>SUM</code>, <code>MIN</code>, <code>MAX</code>, and <code>COUNT</code>, but no <code>MEDIAN</code>. Support varies by database:</p>
+<ul>
+<li><p><strong>PostgreSQL</strong> has <code>PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY ...)</code>, which is why that version was so short.</p></li>
+<li><p><strong>Oracle</strong> has a real <code>MEDIAN()</code> function.</p></li>
+<li><p><strong>SQL Server</strong> has <code>PERCENTILE_CONT</code> as a window function.</p></li>
+<li><p><strong>MySQL</strong> and <strong>SQLite</strong> have nothing built in, so you have to compute it yourself.</p></li>
+</ul>
+<p>To compute it, we would need to</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">WITH</span> classified <span class="kw">AS</span> (</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SELECT</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>        count_all,</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">CASE</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>            <span class="cf">WHEN</span> wiki_url <span class="kw">IS</span> <span class="kw">NULL</span> <span class="kw">OR</span> <span class="fu">TRIM</span>(wiki_url) <span class="op">=</span> <span class="st">''</span> <span class="cf">THEN</span> <span class="st">'no_wiki_url'</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>            <span class="cf">ELSE</span> <span class="st">'has_wiki_url'</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">END</span> <span class="kw">AS</span> wiki_status</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FROM</span> keys_wiki</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">WHERE</span> count_all <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>),</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>ranked <span class="kw">AS</span> (</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SELECT</span></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>        wiki_status,</span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>        count_all,</span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>        <span class="fu">ROW_NUMBER</span>() <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> wiki_status <span class="kw">ORDER</span> <span class="kw">BY</span> count_all) <span class="kw">AS</span> rn,</span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>        <span class="fu">COUNT</span>(<span class="op">*</span>)     <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> wiki_status)                    <span class="kw">AS</span> cnt</span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FROM</span> classified</span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a>    wiki_status,</span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">AVG</span>(count_all) <span class="kw">AS</span> median_count_all</span>
+<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ranked</span>
+<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> rn <span class="kw">IN</span> ((cnt <span class="op">+</span> <span class="dv">1</span>) <span class="op">/</span> <span class="dv">2</span>, (cnt <span class="op">+</span> <span class="dv">2</span>) <span class="op">/</span> <span class="dv">2</span>)</span>
+<span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> wiki_status;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Step 1: Classification</p>
+<p>The query starts by creating a temporary result set called&nbsp;<code>classified</code>&nbsp;using a Common Table Expression (CTE). This CTE classifies the rows in&nbsp;<code>keys_wiki</code>&nbsp;into two categories:</p>
+<ul>
+<li><p><code>wiki_status = 'no_wiki_url'</code>: If the&nbsp;<code>wiki_url</code>&nbsp;column is&nbsp;<code>NULL</code>&nbsp;or an empty string.</p></li>
+<li><p><code>wiki_status = 'has_wiki_url'</code>: If the&nbsp;<code>wiki_url</code>&nbsp;column is not empty.</p></li>
+</ul>
+<p>Step 2: Ranking</p>
+<p>The query then creates another CTE called&nbsp;<code>ranked</code>&nbsp;using the same CTE syntax as the first one. This CTE ranks the rows in each&nbsp;<code>wiki_status</code>&nbsp;group in descending order of&nbsp;<code>count_all</code>&nbsp;value, and assigns a unique row number (<code>rn</code>) to each row within each group.</p>
+<p>The query also calculates the total count of rows (<code>cnt</code>) for each&nbsp;<code>wiki_status</code>&nbsp;group.</p>
+<p>Step 3: Filtering</p>
+<p>The query then filters the&nbsp;<code>ranked</code>&nbsp;CTE to select only the rows where the row number (<code>rn</code>) is either the middle value (<code>(cnt + 1) / 2</code>) or the next value after the middle value (<code>(cnt + 2) / 2</code>) in each&nbsp;<code>wiki_status</code>&nbsp;group.</p>
+<p>This effectively selects the two middle values in each group, which are used to calculate the median.</p>
+<p>Step 4: Calculating the median</p>
+<p>The query finally selects the&nbsp;<code>wiki_status</code>&nbsp;and calculates the average&nbsp;<code>count_all</code>&nbsp;value (<code>median_count_all</code>) for the filtered rows in each group.</p>
+<p>The&nbsp;<code>GROUP BY</code>&nbsp;clause is used to group the results by the&nbsp;<code>wiki_status</code>&nbsp;column, and the&nbsp;<code>AVG</code>aggregation function is used to calculate the average value.</p>
+<p>Overall, this query is used to calculate the median count_all value for each&nbsp;<code>wiki_status</code>&nbsp;in the&nbsp;<code>keys_wiki</code>&nbsp;table, while ignoring rows with empty or&nbsp;<code>NULL</code>&nbsp;<code>wiki_url</code>&nbsp;values.</p>
+<p><img src="images/db-explorer-median.png" class="img-fluid"></p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<p>In this unit we learnt:</p>
+<ol type="1">
+<li>How to connect to a remote SQL database</li>
+<li>How to connect to a local SQLite database</li>
+<li>How to do basic operations with SQL (in a SQL database or a SQLite database)</li>
+<li>How to use R to interact with SQL databases</li>
+</ol>
+
+
+</section>
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/WarwickCIM\.github\.io\/IM952-big-data\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
