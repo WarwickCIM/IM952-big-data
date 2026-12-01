@@ -10,6 +10,8 @@ website:
       - content/week_5/index.qmd
       - content/week_7/index.qmd
       - content/week_9/index.qmd
+  repo-url: https://github.com/warwickCIM/IM952-big-data/
+  repo-actions: [edit]
 
 format:
   html:

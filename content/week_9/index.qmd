@@ -111,25 +111,30 @@ Option A: Direct Download
 
 Option B: Chocolatey
 
-If you have installed chocolatey[^1], type the following command in the Command Line:
+If you have installed chocolatey, type the following command in the Command Line:
 
 ``` bash
 choco install sqlcmd
 ```
+::: callout-note
+Chocolatey is a package manager for windows that allows installing and upgrading software and dependencies from the CLI. Refer to <https://community.chocolatey.org/> for more info.
+:::
 
 ## Mac
 
-1.  Install `homebrew`[^2]
+1.  Install `homebrew`
 2.  Run the following command in the terminal:
 
 ``` bash
 brew install sqlcmd
 ```
+::: callout-note
+Homebrew is a package manager for Mac that allows installing and upgrading many software (And dependencies) via command line interface. Check its website for more info and installation instructions: <https://brew.sh/>
 :::
 
-[^1]: Chocolatey is a package manager for windows that allows installing and upgrading software and dependencies from the CLI. Refer to <https://community.chocolatey.org/> for more info.
+:::
 
-[^2]: Homebrew is a package manager for Mac that allows installing and upgrading many software (And dependencies) via command line interface. Check its website for more info and installation instructions: <https://brew.sh/>
+
 
 #### Connect to SQL server
 
@@ -184,6 +189,9 @@ Using a local database instead of a server may seem like it defeats its purpose 
 brew install db-browser-for-sqlite
 ```
 
+2. Download the SQLite database [from this link](https://github.com/WarwickCIM/IM952-big-data/blob/main/content/week_9/data/taginfo-db-simple.db)
+3. Open the file with  DN Browser for SQLite
+
 ## Querying our database with SQL
 
 This assumes that we are connected to taginfo database by one of the previous methods below. We will be using SQL queries (or using DB Browser's GUI) to interrogate our database:
@@ -215,6 +223,23 @@ WHERE
 
 ![](images/db-explorer-tables.png)
 :::
+
+
+### Retrieving all the rows (registers)
+
+
+::: panel-tabset
+## SQL/SQLite
+
+``` sql
+SELECT COUNT(*) FROM keys_wiki;
+```
+
+## DB Browser for SQLite
+
+![](images/db-explorer-nrows.png)
+:::
+
 
 ### Retrieving all the columns (attributes)
 
@@ -269,7 +294,7 @@ SELECT AVG(count_all) AS mean_count_all
 FROM keys_wiki;
 ```
 
-In this case, the `SELEC`\`statement is doing two things: computing the mean of the field `count_all` (`AVG(count_all)`) and then naming the column as `mean_count_all` (this could be set as any other name).
+In this case, the `SELECT` statement is doing two things: computing the mean of the field `count_all` (`AVG(count_all)`) and then naming the column as `mean_count_all` (this could be set as any other name).
 
 ## DB Browser for SQLite
 
