@@ -189,6 +189,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#api-1" id="toc-api-1" class="nav-link" data-scroll-target="#api-1">API</a></li>
   </ul></li>
   <li><a href="#wrap-up" id="toc-wrap-up" class="nav-link" data-scroll-target="#wrap-up">Wrap up</a></li>
+  <li><a href="#further-questions" id="toc-further-questions" class="nav-link" data-scroll-target="#further-questions">Further questions</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/warwickCIM/IM952-big-data/edit/main/content/week_7/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
     </div>
@@ -398,10 +399,10 @@ Figure&nbsp;2: Screenshot of Taginfo’s API documentation
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(key_prevalent_values)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    value   count fraction
-1     yes 2499421   0.6154
-2      no 1026815   0.2528
-3 limited  496905   0.1223
-4    &lt;NA&gt;   38214   0.0094</code></pre>
+1     yes 2509772   0.6158
+2      no 1029373   0.2526
+3 limited  497927   0.1222
+4    &lt;NA&gt;   38485   0.0094</code></pre>
 </div>
 </div>
 </div>
@@ -655,6 +656,19 @@ connected to: https://overpass-api.de/api/interpreter</code></pre>
 <script type="application/json" data-for="htmlwidget-54512a41dbe996be79d4">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addTiles","args":["https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",null,null,{"minZoom":0,"maxZoom":18,"tileSize":256,"subdomains":"abc","errorTileUrl":"","tms":false,"noWrap":false,"zoomOffset":0,"zoomReverse":false,"opacity":1,"zIndex":1,"detectRetina":false,"attribution":"&copy; <a href=\"https://openstreetmap.org/copyright/\">OpenStreetMap<\/a>,  <a href=\"https://opendatacommons.org/licenses/odbl/\">ODbL<\/a>"}]},{"method":"addMarkers","args":[[52.3779249,52.3789415,52.3819406,52.3809672,52.3794931,52.3801954,52.3800157,52.3803434,52.380338,52.3800969,52.381038,52.3835209,52.3790643,52.3803872,52.3760474,52.3755495,52.3828245,52.3763729,52.379113],[-1.5606705,-1.5621993,-1.5639598,-1.5606941,-1.5629341,-1.5602585,-1.5607843,-1.560125,-1.559846,-1.5598065,-1.5608554,-1.5552424,-1.5656302,-1.5680293,-1.5647746,-1.5654383,-1.5602525,-1.5567464,-1.5615943],null,null,null,{"interactive":true,"draggable":false,"keyboard":true,"title":"","alt":"","zIndexOffset":0,"opacity":1,"riseOnHover":false,"riseOffset":250},["3B Series No 1<br>Bernard Schottlander<br>sculpture","Let's Not Be Stupid<br>Richard Deacon<br>sculpture","Needle of Knowledge Obelisk<br>Stefan Knapp<br>NA","NA<br>NA<br>NA","Days of Judgement - Cat 1<br>NA<br>sculpture","Butterworth Bench<br>NA<br>NA","White Koan<br>Liliane Lijn<br>sculpture","Forest 2011 - 3 Planet<br>Atsuo Okamoto<br>NA","Forest Planet - 3 2009<br>Atsuo Okamoto<br>NA","Forest 2011 - 2 Planet<br>Atsuo Okamoto<br>NA","Flayed Stone III<br>NA<br>NA","Big Takeaway<br>NA<br>sculpture","Song (Version V)<br>NA<br>sculpture","Reclining Stone<br>NA<br>sculpture","Black Cube<br>NA<br>sculpture","Hare<br>NA<br>sculpture","Around Zero<br>Michael Stallard<br>sculpture","Our shadows alone touched you trying to find where here is.<br>NA<br>sculpture","Ripple Effect<br>NA<br>sculpture"],null,null,null,["3B Series No 1","Let's Not Be Stupid","Needle of Knowledge Obelisk",null,"Days of Judgement - Cat 1","Butterworth Bench","White Koan","Forest 2011 - 3 Planet","Forest Planet - 3 2009","Forest 2011 - 2 Planet","Flayed Stone III","Big Takeaway","Song (Version V)","Reclining Stone","Black Cube","Hare","Around Zero","Our shadows alone touched you trying to find where here is.","Ripple Effect"],{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]}],"limits":{"lat":[52.3755495,52.3835209],"lng":[-1.5680293,-1.5552424]}},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Try this
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This map looks identical to the previous one, but hover over the markers or click on them to see the differences.</p>
+</div>
+</div>
 </section>
 </section>
 </section>
@@ -680,6 +694,18 @@ connected to: https://overpass-api.de/api/interpreter</code></pre>
 <p>And we have also refreshed concepts from previous week:</p>
 <ol type="1">
 <li>Manipulating data using <code>dplyr</code>.</li>
+</ol>
+</section>
+<section id="further-questions" class="level2">
+<h2 class="anchored" data-anchor-id="further-questions">Further questions</h2>
+<ol type="1">
+<li>Can you find a tag that is relevant from an EDI standpoint (e.g.&nbsp;gender, ethnicity, sexual orientation…)?
+<ol type="1">
+<li>What can we know about how it is used?</li>
+<li>How much is it used?</li>
+<li>Where is it used the most?</li>
+</ol></li>
+<li>For reflection: do you know of any other datasets/maps with similar information? How are they in comparison to OSM?</li>
 </ol>
 
 
