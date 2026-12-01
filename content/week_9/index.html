@@ -189,6 +189,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#connect-with-the-database" id="toc-connect-with-the-database" class="nav-link" data-scroll-target="#connect-with-the-database">Connect with the database</a></li>
   <li><a href="#operating-with-the-table-like-a-dataframe" id="toc-operating-with-the-table-like-a-dataframe" class="nav-link" data-scroll-target="#operating-with-the-table-like-a-dataframe">Operating with the table like a dataframe</a></li>
+  <li><a href="#saving-back-to-the-original-database" id="toc-saving-back-to-the-original-database" class="nav-link" data-scroll-target="#saving-back-to-the-original-database">Saving back to the original database</a></li>
   </ul></li>
   <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
   </ul>
@@ -765,6 +766,17 @@ Note
 </div>
 </div>
 </div>
+</section>
+<section id="saving-back-to-the-original-database" class="level3">
+<h3 class="anchored" data-anchor-id="saving-back-to-the-original-database">Saving back to the original database</h3>
+<p>So far, we copied of the <code>keys_wiki</code> table to a dataframe (actually a tibble) <code>tbl_keys</code>. That means that whatever change we do to <code>tbl_keys</code>: 1. won’t be affecting the database’s table 2. will be lost when closing R (but we will be able to reproduce it programatically)</p>
+<p>If we want to save the results back to the database we would need to:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dbWriteTable</span>(</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    con, <span class="co"># our target database.</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"deleteme"</span>, <span class="co"># the name of the table on our database.</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    tbl_keys,  <span class="co"># the name of the dataframe we want to copy to the database.</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">overwrite =</span> <span class="cn">TRUE</span> <span class="co"># Whether we want to overwrite a table with the same name or not.</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="summary" class="level2">
