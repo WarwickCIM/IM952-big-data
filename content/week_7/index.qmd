@@ -210,7 +210,7 @@ The Wizard builds Overpass queries from a short search expression. It understand
 
 Overpass API's documentation is spread across multiple pages at OSM wiki: <https://wiki.openstreetmap.org/wiki/Overpass_API>.
 
-#### Quering Overpass  API with R
+#### Quering Overpass API with R
 
 In this case, due to its relatively complexity, we will be using a specialised package to use Overpass API: [`{osmdata}`](https://docs.ropensci.org/osmdata/).
 
@@ -334,6 +334,12 @@ leaflet() |>
 
 ```
 
+::: callout-note
+## Try this
+
+This map looks identical to the previous one, but hover over the markers or click on them to see the differences.
+:::
+
 ## Wrap up
 
 In this session we've learnt a number of different things!
@@ -350,3 +356,11 @@ In this session we've learnt a number of different things!
 And we have also refreshed concepts from previous week:
 
 1.  Manipulating data using `dplyr`.
+
+## Further questions
+
+1.  Can you find a tag that is relevant from an EDI standpoint (e.g. gender, ethnicity, sexual orientation...)?
+    1.  What can we know about how it is used?
+    2.  How much is it used?
+    3.  Where is it used the most?
+2.  For reflection: do you know of any other datasets/maps with similar information? How are they in comparison to OSM?
