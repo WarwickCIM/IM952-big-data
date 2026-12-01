@@ -494,6 +494,23 @@ Overall, this query is used to calculate the median count_all value for each `w
 ![](images/db-explorer-median.png)
 :::
 
+### Saving back to the original database
+
+So far, we copied of the `keys_wiki` table to a dataframe (actually a tibble) `tbl_keys`. That means that whatever change we do to `tbl_keys`: 
+1.  won't be affecting the database's table
+2.  will be lost when closing R (but we will be able to reproduce it programatically)
+ 
+If we want to save the results back to the database we would need to:
+
+```r
+dbWriteTable(
+    con, # our target database.
+    "deleteme", # the name of the table on our database.
+    tbl_keys,  # the name of the dataframe we want to copy to the database.
+    overwrite = TRUE # Whether we want to overwrite a table with the same name or not.
+)
+```
+
 ## Summary
 
 In this unit we learnt:
